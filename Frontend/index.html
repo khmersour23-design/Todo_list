@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Todo List</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="container">
+        <div class="todo-app">
+            <h1>My Todo List</h1>
+            <p class="subtitle">Organize your day, one task at a time.</p>
+
+            <form id="todoForm" class="input-row">
+                <input type="text" id="todoInput" placeholder="What do you need to do?" autocomplete="off" required>
+                <button type="submit" id="addBtn">Add Task</button>
+            </form>
+
+            <div class="todo-info">
+                <h2>My Tasks</h2>
+                <span id="count">0 tasks</span>
+            </div>
+
+            <p id="message"></p>
+
+            <ul id="todoList">
+                <!-- Tasks will appear here -->
+            </ul>
+
+            <p class="footer">Stay productive and keep going!</p>
+        </div>
+    </div>
+
+    <script src="config.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
