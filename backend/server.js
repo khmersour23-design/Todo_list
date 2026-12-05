@@ -46,3 +46,14 @@ mongoose
     console.error("MongoDB connection error:", error.message);
     process.exit(1);
   });
+
+
+  app.get("/api/health", (req, res) => {
+  const connected = require("mongoose").connection.readyState === 1;
+  res.status(connected ? 200 : 503).json({
+    status: connected ? "ok" : "error",
+    database: connected ? "connected" : "disconnected",
+    uptime: process.uptime(),
+    timestamp: new Date().toISOString(),
+  });
+});
