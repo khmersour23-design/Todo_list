@@ -3,9 +3,4 @@
 // Do NOT add a trailing slash and do NOT add /api/todos here.
 const PRODUCTION_API_BASE = "http://3.25.109.237:5000";
 
-const isLocal =
-    location.hostname === "localhost" ||
-    location.hostname === "127.0.0.1" ||
-    location.protocol === "file:";
-
-const API_BASE_URL = isLocal ? "http://localhost:5000" : PRODUCTION_API_BASE;
+const API_BASE_URL = PRODUCTION_API_BASE;
