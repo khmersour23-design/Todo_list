@@ -14,6 +14,15 @@ const MONGODB_URI = process.env.MONGODB_URI || process.env.MONGO_URI;
 // Middleware
 app.use(cors()); // allow the frontend (different domain) to call this API
 app.use(express.json());
+app.get("/api/health", (req, res) => {
+  const connected = require("mongoose").connection.readyState === 1;
+  res.status(connected ? 200 : 503).json({
+    status: connected ? "ok" : "error",
+    database: connected ? "connected" : "disconnected",
+    uptime: process.uptime(),
+    timestamp: new Date().toISOString(),
+  });
+});
 
 // Health check (useful for AWS)
 app.get("/", (req, res) => {
@@ -48,12 +57,3 @@ mongoose
   });
 
 
-  app.get("/api/health", (req, res) => {
-  const connected = require("mongoose").connection.readyState === 1;
-  res.status(connected ? 200 : 503).json({
-    status: connected ? "ok" : "error",
-    database: connected ? "connected" : "disconnected",
-    uptime: process.uptime(),
-    timestamp: new Date().toISOString(),
-  });
-});
